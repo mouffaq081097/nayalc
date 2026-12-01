@@ -4,6 +4,7 @@ import { FreeShippingNote } from './components/home/FreeShippingNote';
 import { CampaignBanner } from './components/home/CampaignBanner';
 import { BestSellers, BrandProducts, BuyAgainShelf, RecentlyViewedShelf } from './components/home/HomeShelves';
 import { FeatureBanner, BrandPhotoBanner } from './components/home/FeatureBanner';
+import { ComingSoonFragrances } from './components/home/ComingSoonFragrances';
 import { ShopByConcern } from './components/home/ShopByConcern';
 import { CategoryStrip } from './components/home/CategoryStrip';
 import { JournalSection } from './components/JournalSection';
@@ -42,8 +43,8 @@ export default async function HomePage() {
 
     return (
         // After Pitaka: the GERnétic range right after the hero (returning customers'
-        // own rows first); the perfume and Zorah photos are each followed by that
-        // brand's products; the GERnétic banner leads into its buyable ritual. The
+        // own rows first); the Zorah photo is followed by its products and the new
+        // fragrance line is a "coming soon" band; the GERnétic banner leads into its buyable ritual. The
         // footer (Footer.js) closes with "Glow with Naya Lumière".
         <div className="flex flex-col bg-white min-h-screen">
             <HeroSection dbSlides={dbSlides} />
@@ -88,20 +89,8 @@ export default async function HomePage() {
             {/* The banner's three steps, each with a product, to add in one tap */}
             <RitualSection />
 
-            {/* Naya Lumière Perfumes: the dark banner flows into the black product band */}
-            <FeatureBanner
-                desktopSlot="perfumes_banner_desktop"
-                mobileSlot="perfumes_banner_mobile"
-                tone="dark"
-                bg="#0d0502"
-                mobileBg="linear-gradient(180deg,#1f150b 0%,#442f1e 100%)"
-                mobileTrimTop={0.26}
-                eyebrow="Made in the UAE"
-                title="Naya Lumière Perfumes"
-                text="Our own eaux de parfum, created in the Emirates."
-                cta={{ label: 'Discover the perfumes', href: '/brand/naya-lumiere-perfumes' }}
-            />
-            <BrandProducts brand="naya-lumiere-perfumes" tone="dark" />
+            {/* Naya Lumière's new fragrance line (Timashki, Osaima, Manar): coming soon */}
+            <ComingSoonFragrances />
 
             {/* Zorah */}
             <BrandPhotoBanner
