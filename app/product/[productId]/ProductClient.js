@@ -8,7 +8,7 @@ import { useUser } from '../../context/UserContext';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
-import { Heart, Star, Plus, Minus, Check, ChevronRight, Truck, RotateCcw, ShieldCheck, Sparkles, MessageCircle, Maximize2 } from 'lucide-react';
+import { Heart, Star, Plus, Minus, Check, ChevronRight, Truck, Lock, ShieldCheck, Sparkles, MessageCircle, Maximize2 } from 'lucide-react';
 import Reviews from '../../components/Reviews';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAppContext } from '../../context/AppContext';
@@ -19,7 +19,6 @@ import { MadeInUAEBadge } from '../../components/MadeInUAEBadge';
 import { RecentlyViewedSection } from '../../components/RecentlyViewedSection';
 import { orderableQty, isPreorderOnly, preorderUnits, leadDays } from '@/lib/backorderRules';
 import { getPreorderInfo, FREE_SHIPPING_FROM } from '@/lib/shipping';
-import { RETURN_WINDOW_DAYS } from '@/lib/policies';
 import { whatsappUrl } from '@/lib/contact';
 import { trackRecentlyViewed } from '../../hooks/useRecentlyViewed';
 import { relatedProducts, routineCompanions } from '@/lib/recommendations';
@@ -548,7 +547,7 @@ export default function ProductClient({ params, initialProduct, boughtWith = [] 
             <ul className="mt-5 grid grid-cols-3 gap-2 text-center">
               {[
                 { icon: Truck, title: t('Free shipping'), sub: t('On {n}+ items', { n: FREE_SHIPPING_FROM }), href: '/shipping-returns#delivery' },
-                { icon: RotateCcw, title: t('{n}-day returns', { n: RETURN_WINDOW_DAYS }), sub: t('Unopened items'), href: '/shipping-returns#returns' },
+                { icon: Lock, title: t('Secure payment'), sub: t('Card, Apple Pay and Tabby') },
                 { icon: ShieldCheck, title: t('100% authentic'), sub: t('From {brand}', { brand: brandName }) },
               ].map(({ icon: Icon, title, sub, href }) => {
                 const body = (

@@ -1,24 +1,23 @@
 'use client';
 
 import Link from 'next/link';
-import { Truck, Clock3, RotateCcw, CreditCard } from 'lucide-react';
+import { Truck, Clock3, ShieldCheck, CreditCard } from 'lucide-react';
 import { Container } from '../ui/Container';
 import { FREE_SHIPPING_FROM, TRANSIT_LABEL } from '@/lib/shipping';
-import { RETURN_WINDOW_DAYS } from '@/lib/policies';
 import { useT } from '../../context/LocaleContext';
 
 /**
  * Four plain facts under the collection strip, for visitors who haven't
- * opened a product yet: free delivery, delivery time, returns and Tabby. The
- * same numbers as the product page and the policies (lib/shipping.js,
- * lib/policies.js), each linking to the details. Two by two on phones.
+ * opened a product yet: free delivery, delivery time, authenticity and Tabby.
+ * Delivery facts come from lib/shipping.js, each linking to the details. The
+ * returns window is deliberately not promoted here. Two by two on phones.
  */
 export function ServiceFacts() {
   const t = useT();
   const facts = [
     { Icon: Truck, title: t('Free delivery'), sub: t('On {n}+ items', { n: FREE_SHIPPING_FROM }), href: '/shipping-returns#delivery' },
     { Icon: Clock3, title: t(TRANSIT_LABEL), sub: t('Across the UAE'), href: '/shipping-returns#delivery' },
-    { Icon: RotateCcw, title: t('{n}-day returns', { n: RETURN_WINDOW_DAYS }), sub: t('Unopened items'), href: '/shipping-returns#returns' },
+    { Icon: ShieldCheck, title: t('100% authentic'), sub: t('Official stockist'), href: '/brands' },
     { Icon: CreditCard, title: t('Split your payment'), sub: t('With Tabby'), href: '/faq' },
   ];
 
