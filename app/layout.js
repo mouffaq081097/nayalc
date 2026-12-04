@@ -1,26 +1,32 @@
 import "./globals.css";
-import {
-  Inter,
-  IBM_Plex_Sans_Arabic,
-} from 'next/font/google';
+import localFont from 'next/font/local';
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+// Fonts are self-hosted (app/fonts, Google's own files): fetching them from
+// Google Fonts at build time broke Vercel builds in Dec 2026.
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  weight: '400 700',
+  style: 'normal',
   variable: '--font-inter',
   display: 'swap',
+  fallback: ['system-ui', 'Helvetica Neue', 'Arial', 'sans-serif'],
 });
 import Providers from './Providers';
 import { LocaleProvider } from './context/LocaleContext';
 import { LOCALE_SCRIPT } from '@/lib/i18n';
 
 // The Arabic version's face (lib/i18n); browsers only download it when Arabic text is on the page
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ['arabic'],
-  weight: ['400', '500', '600', '700'],
+const plexArabic = localFont({
+  src: [
+    { path: './fonts/plex-arabic-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/plex-arabic-500.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/plex-arabic-600.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/plex-arabic-700.woff2', weight: '700', style: 'normal' },
+  ],
   variable: '--font-arabic',
   display: 'swap',
   preload: false,
+  fallback: ['Tahoma', 'Arial', 'sans-serif'],
 });
 import { INSTAGRAM_URL } from '@/lib/seo';
 import LayoutContent from './LayoutContent';

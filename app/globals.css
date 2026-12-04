@@ -106,6 +106,18 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Keyboard focus: a clear ink ring on every link and button, only when using
+   the keyboard (:focus-visible), never on a mouse click. Unlayered, so it wins
+   over `outline-none` utilities; text fields keep their own focus styles. */
+:where(a, button, summary, [role='button'], [role='tab'], [role='menuitem'], [tabindex]:not([tabindex='-1'])):focus-visible {
+  outline: 2px solid #111114;
+  outline-offset: 3px;
+}
+/* On black bands and dark photos the ring is white */
+:where(footer, .bg-black, [data-tone='dark']) :where(a, button, [role='button']):focus-visible {
+  outline-color: #ffffff;
+}
+
 @layer components {
 
   /* ──── Canonical action button (.btn) ────────────────────────── */
