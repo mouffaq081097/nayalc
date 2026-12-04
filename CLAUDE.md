@@ -225,6 +225,11 @@ Active development phases include: chat UI modernization, admin portal improveme
 - **Focus**: a global `:focus-visible` ink ring on links and buttons (`globals.css`, unlayered so it beats `outline-none`); white on dark bands. Don't remove it.
 - **Fonts are all self-hosted** in `app/fonts` (`next/font/local`): Google Fonts at build time broke Vercel builds. Never go back to `next/font/google`.
 - Redirects in `next.config.mjs`: `/orders` and `/orders/:id` → My account orders, `/account/dashboard` → `/account`.
+- **Homepage order (Dec 2026, one block per range, no repeats)**: Hero → `CategoryStrip` → `FreeShippingNote` → `ServiceFacts` → buy again / recently viewed → campaign → `BestSellers` → GERnétic `FeatureBanner` + `RitualSection underBanner` (no heading of its own; reads as the banner's second half) → `ShopByConcern` → `CustomerReviews` → Zorah banner + row → `ComingSoonFragrances` → `StoryVideos` → journal → Instagram. The "Explore GERnétic" gallery grid was removed from the homepage (it repeated Best sellers and mixed two card styles). This replaces the older order described under "Homepage & product cards".
+- **Accent colour**: warm bronze `#8a6a3d` (eyebrows, small tags, step labels) on light backgrounds and soft gold `#e9c99b` on dark bands — the old lavender `rgb(147,104,236)` is gone from the storefront; the bag count is ink. Strips (`CategoryStrip`, `ShopByConcern`) show product counts only from 3.
+- **Card photos** go through `cardPhoto()` (`lib/productPhoto.js`): Cloudinary `e_trim:12` trims each photo's empty border so every product fills its box the same way (product cards, quick view, ritual cards, round tiles). Not used on the product page gallery.
+- `StoryVideos` posters use the frame at 2 s (`so_2`), not the first frame.
+- **Header over the hero** follows the slide's `text_theme` (`heroTone` in `HeaderContext`, set by `HeroSection`): dark logo and icons over light photos.
 
 ### Guest checkout — `lib/guestCheckout.js`
 - Signed out, `/checkout` asks for email, name and an address (the same `AddressInputForm`, kept in the tab's sessionStorage) and offers "Sign in". Card, Apple/Google Pay and Tabby work; cash on delivery and points need sign-in (the COD row says "Sign in to use it"; `/api/checkout/guest-order` refuses COD).
