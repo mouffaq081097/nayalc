@@ -18,6 +18,7 @@ import { cardName } from './home/HomeProductCard';
 import { useSignIn } from '@/app/context/SignInContext';
 import { useLocale, useT } from '@/app/context/LocaleContext';
 import BrandLogo from './BrandLogo';
+import { useHeader } from '../context/HeaderContext';
 import LanguageSwitch from './LanguageSwitch';
 
 const NAV_LINKS = [
@@ -99,6 +100,9 @@ const Header = forwardRef((_, ref) => {
 
   const isHome = isHomePath(pathname);
   const overHero = isHome && !pastHero && !isMenuOpen && !isSearchOpen;
+  // Over a light hero photo the see-through header uses dark text (HeroSection sets the tone)
+  const { heroTone } = useHeader();
+  const darkOverHero = overHero && heroTone === 'dark';
 
   // On the homepage, the header turns solid once the hero (#home-hero) is behind it
   useEffect(() => {
@@ -179,7 +183,7 @@ const Header = forwardRef((_, ref) => {
       <header
         ref={ref}
         className={`fixed top-0 left-0 right-0 z-[150] transition-colors duration-300 ${
-          overHero ? 'bg-transparent text-white' : 'bg-white text-[#111114] border-b border-[#ececec]'
+          overHero ? (darkOverHero ? 'bg-transparent text-[#111114]' : 'bg-transparent text-white') : 'bg-white text-[#111114] border-b border-[#ececec]'
         }`}
       >
         <div className="flex items-center gap-2 px-3 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-3 md:px-10" style={{ height: 'var(--header-h)' }}>
@@ -214,7 +218,7 @@ const Header = forwardRef((_, ref) => {
 
           {/* Logo */}
           <Link href="/" aria-label={t('Naya Lumière Cosmetics, home')} className="me-auto md:me-0 rounded-md transition-opacity hover:opacity-80">
-            <BrandLogo priority tone={overHero ? 'light' : 'dark'} />
+            <BrandLogo priority tone={overHero && !darkOverHero ? 'light' : 'dark'} />
           </Link>
 
           {/* Actions */}

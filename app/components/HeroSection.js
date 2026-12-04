@@ -7,6 +7,7 @@ import Link from 'next/link';
 import Image, { getImageProps } from 'next/image';
 import { headingFont } from './home/headingFont';
 import { useLocale, useT } from '../context/LocaleContext';
+import { useHeader } from '../context/HeaderContext';
 
 // ─── Slide data Fallback ──────────────────────────────────────────────────────────────
 const fallbackSlides = [
@@ -280,6 +281,12 @@ export function HeroSection({ dbSlides = [] }) {
 
   const slide = activeSlides[current];
   const variants = getTextVariants(reduceMotion);
+
+  // The see-through header over the hero takes this slide's text colour (dark text on light photos)
+  const { setHeroTone } = useHeader();
+  const tone = slide?.textTheme === 'dark' ? 'dark' : 'light';
+  useEffect(() => { setHeroTone(tone); }, [tone, setHeroTone]);
+  useEffect(() => () => setHeroTone('light'), [setHeroTone]);
 
   const goTo = (i) => { setPaused(true); setCurrent(i); };
   const prev  = () => { setPaused(true); setCurrent(p => (p - 1 + activeSlides.length) % activeSlides.length); };
