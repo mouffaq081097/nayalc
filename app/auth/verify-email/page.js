@@ -103,7 +103,7 @@ function VerifyEmailContent() {
           <Link href="/" className="flex items-center gap-3">
             <Image src="/Adobe Express - file (5).png" alt="Naya Lumière" width={40} height={40} className="object-contain" />
             <div className="text-left leading-tight">
-              <div style={{ fontSize: 16, fontWeight: 700, letterSpacing: '0.06em', color: '#3b0764', textTransform: 'uppercase' }}>NAYA</div>
+              <div style={{ fontSize: 16, fontWeight: 700, letterSpacing: '0.06em', color: '#111114', textTransform: 'uppercase' }}>NAYA</div>
               <div style={{ fontSize: 11, fontStyle: 'italic', fontFamily: "Georgia,serif", color: '#6b21a8' }}>Lumière Cosmetics</div>
             </div>
           </Link>
@@ -120,7 +120,7 @@ function VerifyEmailContent() {
                 </div>
               </div>
               <div>
-                <h1 className="text-[22px] font-black text-[#3b0764]">Email verified!</h1>
+                <h1 className="text-[22px] font-semibold text-[#111114]">Email verified!</h1>
                 <p className="text-[13px] text-[rgba(59,7,100,0.55)] mt-2">
                   {signingIn ? 'Your account is active. Signing you in…' : 'Your account is now active.'}
                 </p>
@@ -133,7 +133,7 @@ function VerifyEmailContent() {
                 <Link
                   href="/auth"
                   className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-[13px] font-semibold text-white"
-                  style={{ background: 'linear-gradient(135deg,#9333ea,#db2777)' }}
+                  style={{ background: '#111114' }}
                 >
                   Sign in now <ArrowRight size={13} />
                 </Link>
@@ -153,7 +153,7 @@ function VerifyEmailContent() {
                 </div>
               </div>
               <div>
-                <h1 className="text-[20px] font-black text-[#3b0764]">
+                <h1 className="text-[20px] font-semibold text-[#111114]">
                   {error === 'expired' ? 'Link expired' : 'Verification failed'}
                 </h1>
                 <p className="text-[13px] text-[rgba(59,7,100,0.55)] mt-2">
@@ -172,14 +172,14 @@ function VerifyEmailContent() {
                     value={resendEmail}
                     onChange={e => setResendEmail(e.target.value)}
                     placeholder="your@email.com"
-                    className="flex-1 px-3 py-2.5 text-[13px] rounded-xl border focus:outline-none focus:border-purple-300"
+                    className="flex-1 px-3 py-2.5 text-[13px] rounded-xl border focus:outline-none focus:border-[#111114]"
                     style={{ borderColor: 'rgba(216,180,254,0.5)' }}
                   />
                   <button
                     onClick={handleResend}
                     disabled={resending || !resendEmail.trim()}
                     className="px-4 py-2.5 rounded-xl text-[12px] font-bold text-white disabled:opacity-40"
-                    style={{ background: 'linear-gradient(135deg,#9333ea,#db2777)' }}
+                    style={{ background: '#111114' }}
                   >
                     {resending ? <Loader2 size={13} className="animate-spin" /> : 'Send'}
                   </button>
@@ -194,11 +194,11 @@ function VerifyEmailContent() {
             <>
               <div className="flex justify-center">
                 <div className="w-16 h-16 rounded-full flex items-center justify-center" style={{ background: 'rgba(147,51,234,0.08)' }}>
-                  <MailOpen size={32} style={{ color: '#9333ea' }} />
+                  <MailOpen size={32} style={{ color: '#111114' }} />
                 </div>
               </div>
               <div>
-                <h1 className="text-[20px] font-black text-[#3b0764]">Check your email</h1>
+                <h1 className="text-[20px] font-semibold text-[#111114]">Check your email</h1>
                 <p className="text-[13px] text-[rgba(59,7,100,0.55)] mt-2">
                   We sent a verification link to your email address. It expires in 24 hours.
                 </p>
@@ -213,14 +213,14 @@ function VerifyEmailContent() {
                     value={resendEmail}
                     onChange={e => setResendEmail(e.target.value)}
                     placeholder="your@email.com"
-                    className="flex-1 px-3 py-2.5 text-[13px] rounded-xl border focus:outline-none focus:border-purple-300"
+                    className="flex-1 px-3 py-2.5 text-[13px] rounded-xl border focus:outline-none focus:border-[#111114]"
                     style={{ borderColor: 'rgba(216,180,254,0.5)' }}
                   />
                   <button
                     onClick={handleResend}
                     disabled={resending || !resendEmail.trim()}
                     className="px-4 py-2.5 rounded-xl text-[12px] font-bold text-white disabled:opacity-40"
-                    style={{ background: 'linear-gradient(135deg,#9333ea,#db2777)' }}
+                    style={{ background: '#111114' }}
                   >
                     {resending ? <Loader2 size={13} className="animate-spin" /> : 'Resend'}
                   </button>
@@ -231,7 +231,7 @@ function VerifyEmailContent() {
           )}
 
           <p className="text-[11px] text-[rgba(59,7,100,0.30)] pt-2">
-            <Link href="/auth" className="hover:text-purple-500 transition-colors">← Back to sign in</Link>
+            <Link href="/auth" className="hover:text-[#111114] transition-colors">← Back to sign in</Link>
           </p>
         </div>
       </div>
@@ -243,7 +243,7 @@ export default function VerifyEmailPage() {
   return (
     <Suspense fallback={
       <div className="min-h-screen flex items-center justify-center" style={{ background: '#fdf8ff' }}>
-        <Loader2 size={28} className="animate-spin" style={{ color: '#9333ea' }} />
+        <Loader2 size={28} className="animate-spin" style={{ color: '#111114' }} />
       </div>
     }>
       <VerifyEmailContent />

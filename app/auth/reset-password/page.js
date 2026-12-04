@@ -55,11 +55,11 @@ function ResetPasswordForm() {
     return (
       <div className="text-center space-y-6">
         <h3 className="font-serif text-3xl italic text-[#6b21a8]">Invalid Link</h3>
-        <p className="text-sm text-[rgba(107,33,168,0.5)] font-medium leading-relaxed">This reset link is invalid or has expired.</p>
+        <p className="text-sm text-[#6b6b73] font-medium leading-relaxed">This reset link is invalid or has expired.</p>
         <button
           type="button"
           onClick={() => router.push('/auth')}
-          className="text-[rgba(107,33,168,0.5)] hover:text-[#9333ea] font-bold uppercase text-[10px] tracking-widest transition-colors"
+          className="text-[#6b6b73] hover:text-[#111114] font-bold uppercase text-[10px] tracking-widest transition-colors"
         >
           Back to Sign in
         </button>
@@ -75,7 +75,7 @@ function ResetPasswordForm() {
     >
       <div className="text-left space-y-1.5">
         <h3 className="font-serif text-3xl md:text-4xl italic text-[#6b21a8] leading-tight">Define your <br/>new password</h3>
-        <p className="text-[13px] md:text-sm text-[rgba(107,33,168,0.5)] font-medium leading-relaxed">Secure your access to the Naya Lumière sanctuary.</p>
+        <p className="text-[13px] md:text-sm text-[#6b6b73] font-medium leading-relaxed">Choose a new password for your Naya Lumière account.</p>
       </div>
 
       {message ? (
@@ -84,14 +84,14 @@ function ResetPasswordForm() {
             <Check className="text-green-500" />
           </div>
           <p className="text-green-600 font-bold">{message}</p>
-          <p className="text-xs text-[rgba(107,33,168,0.4)]">Redirecting you to the vault...</p>
+          <p className="text-xs text-[#6b6b73]">Taking you to sign in…</p>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-1.5">
-            <label htmlFor="new-password" className="text-[11px] font-semibold text-[rgba(107,33,168,0.5)] ml-1">New password</label>
+            <label htmlFor="new-password" className="text-[11px] font-semibold text-[#6b6b73] ml-1">New password</label>
             <div className="relative group">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-300 group-focus-within:text-purple-400 transition-colors" />
+              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-300 group-focus-within:text-[#111114] transition-colors" />
               <input
                 id="new-password"
                 type={showPassword ? 'text' : 'password'}
@@ -99,7 +99,7 @@ function ResetPasswordForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="w-full h-14 pl-12 pr-12 rounded-2xl border border-purple-100 bg-gray-50/30 focus:bg-white focus:border-purple-300 focus:ring-4 focus:ring-purple-100 transition-all outline-none text-sm font-medium"
+                className="w-full h-14 pl-12 pr-12 rounded-2xl border border-[#d9d9de] bg-gray-50/30 focus:bg-white focus:border-[#111114] focus:ring-4 focus:ring-black/5 transition-all outline-none text-sm font-medium"
               />
               <button
                 type="button"
@@ -112,9 +112,9 @@ function ResetPasswordForm() {
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="confirm-password" className="text-[11px] font-semibold text-[rgba(107,33,168,0.5)] ml-1">Confirm password</label>
+            <label htmlFor="confirm-password" className="text-[11px] font-semibold text-[#6b6b73] ml-1">Confirm password</label>
             <div className="relative group">
-              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-300 group-focus-within:text-purple-400 transition-colors" />
+              <Lock className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-300 group-focus-within:text-[#111114] transition-colors" />
               <input
                 id="confirm-password"
                 type={showPassword ? 'text' : 'password'}
@@ -122,7 +122,7 @@ function ResetPasswordForm() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
-                className="w-full h-14 pl-12 pr-12 rounded-2xl border border-purple-100 bg-gray-50/30 focus:bg-white focus:border-purple-300 focus:ring-4 focus:ring-purple-100 transition-all outline-none text-sm font-medium"
+                className="w-full h-14 pl-12 pr-12 rounded-2xl border border-[#d9d9de] bg-gray-50/30 focus:bg-white focus:border-[#111114] focus:ring-4 focus:ring-black/5 transition-all outline-none text-sm font-medium"
               />
             </div>
           </div>
@@ -136,7 +136,7 @@ function ResetPasswordForm() {
           <button
             type="submit"
             disabled={isLoading}
-            className="cl-gradient-btn w-full h-16 rounded-full text-[15px] font-semibold flex items-center justify-center gap-4"
+            className="bg-[#111114] text-white hover:bg-[#2a2a31] transition-colors w-full h-16 rounded-full text-[15px] font-semibold flex items-center justify-center gap-4"
           >
             {isLoading ? (
               <Loader2 className="h-5 w-5 animate-spin" />
@@ -160,7 +160,7 @@ export default function ResetPasswordPage() {
 
       <main className="flex-grow container mx-auto px-6 py-12 relative z-10 flex items-center justify-center">
         <div className="w-full max-w-lg">
-          <div className="bg-white/80 backdrop-blur-3xl rounded-[3.5rem] p-10 md:p-14 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.1)] border border-purple-100 relative overflow-hidden">
+          <div className="bg-white/80 backdrop-blur-3xl rounded-[3.5rem] p-10 md:p-14 shadow-[0_40px_100px_-40px_rgba(0,0,0,0.1)] border border-[#d9d9de] relative overflow-hidden">
             <div className="absolute inset-0 opacity-[0.02] pointer-events-none bg-[url('/textures/natural-paper.png')]"></div>
             <Suspense fallback={<PageLoader />}>
               <ResetPasswordForm />

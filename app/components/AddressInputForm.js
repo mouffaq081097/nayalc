@@ -14,22 +14,20 @@ const UAE_EMIRATES = [
 
 const lbl = {
   display: 'block',
-  fontSize: '11px',
-  fontWeight: '700',
-  textTransform: 'uppercase',
-  letterSpacing: '0.08em',
-  color: 'rgba(59,7,100,0.55)',
+  fontSize: '13px',
+  fontWeight: '500',
+  color: '#111114',
   marginBottom: '6px',
 };
 
-const opt = { fontWeight: 400, textTransform: 'none', letterSpacing: 0, color: 'rgba(59,7,100,0.35)', fontSize: '10px' };
+const opt = { fontWeight: 400, textTransform: 'none', letterSpacing: 0, color: '#6b6b73', fontSize: '12px' };
 
 const baseField = {
   width: '100%',
-  padding: '10px 14px',
+  padding: '12px 14px',
   borderRadius: '12px',
-  color: '#3b0764',
-  fontSize: '13px',
+  color: '#111114',
+  fontSize: '16px', // 16px+ stops iPhones zooming into the field
   outline: 'none',
   transition: 'border-color 0.2s, box-shadow 0.2s, background 0.2s',
   appearance: 'none',
@@ -38,17 +36,17 @@ const baseField = {
 
 const fieldStyle = (hasError) => ({
   ...baseField,
-  border: hasError ? '1px solid rgba(252,165,165,0.9)' : '1px solid rgba(216,180,254,0.45)',
+  border: hasError ? '1px solid rgba(252,165,165,0.9)' : '1px solid #d9d9de',
   background: hasError ? 'rgba(255,242,242,0.7)' : 'rgba(255,255,255,0.6)',
 });
 
 const focus = (hasError) => ({
   onFocus: e => {
-    e.target.style.borderColor = hasError ? 'rgba(252,165,165,0.9)' : 'rgb(196,167,254)';
-    e.target.style.boxShadow = hasError ? '0 0 0 3px rgba(252,165,165,0.15)' : '0 0 0 3px rgba(196,167,254,0.18)';
+    e.target.style.borderColor = hasError ? 'rgba(252,165,165,0.9)' : '#111114';
+    e.target.style.boxShadow = hasError ? '0 0 0 3px rgba(252,165,165,0.15)' : '0 0 0 3px rgba(17,17,20,0.08)';
   },
   onBlur: e => {
-    e.target.style.borderColor = hasError ? 'rgba(252,165,165,0.9)' : 'rgba(216,180,254,0.45)';
+    e.target.style.borderColor = hasError ? 'rgba(252,165,165,0.9)' : '#d9d9de';
     e.target.style.boxShadow = 'none';
   },
 });
@@ -148,11 +146,11 @@ export default function AddressInputForm({ initialData, onSave, onCancel }) {
 
           <div>
             <label style={lbl}>
-              {t('Emirate')} <span style={{ color: 'rgb(196,167,254)' }}>*</span>
+              {t('Emirate')} <span style={{ color: '#6b6b73' }}>*</span>
             </label>
             <div className="relative">
-              <MapPin size={13} className="absolute start-3 top-[13px] pointer-events-none" style={{ color: errors.city ? 'rgb(220,38,38)' : 'rgb(196,167,254)' }} />
-              <ChevronDown size={13} className="absolute end-3 top-[13px] pointer-events-none" style={{ color: errors.city ? 'rgb(220,38,38)' : 'rgb(196,167,254)' }} />
+              <MapPin size={13} className="absolute start-3 top-[13px] pointer-events-none" style={{ color: errors.city ? 'rgb(220,38,38)' : '#6b6b73' }} />
+              <ChevronDown size={13} className="absolute end-3 top-[13px] pointer-events-none" style={{ color: errors.city ? 'rgb(220,38,38)' : '#6b6b73' }} />
               <select
                 name="city"
                 value={form.city}
@@ -172,7 +170,7 @@ export default function AddressInputForm({ initialData, onSave, onCancel }) {
 
           <div>
             <label style={lbl}>
-              {t('Area / Community')} <span style={{ color: 'rgb(196,167,254)' }}>*</span>
+              {t('Area / Community')} <span style={{ color: '#6b6b73' }}>*</span>
             </label>
             <input
               name="state"
@@ -189,10 +187,10 @@ export default function AddressInputForm({ initialData, onSave, onCancel }) {
         {/* ── Row 2: Building / Villa / Street ── */}
         <div>
           <label style={lbl}>
-            {t('Building / Villa / Street')} <span style={{ color: 'rgb(196,167,254)' }}>*</span>
+            {t('Building / Villa / Street')} <span style={{ color: '#6b6b73' }}>*</span>
           </label>
           <div className="relative">
-            <Building2 size={13} className="absolute start-3 top-[13px] pointer-events-none" style={{ color: errors.addressLine1 ? 'rgb(220,38,38)' : 'rgb(196,167,254)' }} />
+            <Building2 size={13} className="absolute start-3 top-[13px] pointer-events-none" style={{ color: errors.addressLine1 ? 'rgb(220,38,38)' : '#6b6b73' }} />
             <input
               name="addressLine1"
               value={form.addressLine1}
@@ -227,7 +225,7 @@ export default function AddressInputForm({ initialData, onSave, onCancel }) {
               {t('Nearest Landmark')} <span style={opt}>{t('optional')}</span>
             </label>
             <div className="relative">
-              <Navigation size={13} className="absolute start-3 top-[13px] pointer-events-none" style={{ color: 'rgb(196,167,254)' }} />
+              <Navigation size={13} className="absolute start-3 top-[13px] pointer-events-none" style={{ color: '#6b6b73' }} />
               <input
                 name="landmark"
                 value={form.landmark}
@@ -241,12 +239,12 @@ export default function AddressInputForm({ initialData, onSave, onCancel }) {
         </div>
 
         {/* ── Divider ── */}
-        <div style={{ borderTop: '1px solid rgba(216,180,254,0.25)', margin: '4px 0' }} />
+        <div style={{ borderTop: '1px solid #ececec', margin: '4px 0' }} />
 
         {/* ── Phone ── */}
         <div>
           <label style={lbl}>
-            {t('Phone Number')} <span style={{ color: 'rgb(196,167,254)' }}>*</span>
+            {t('Phone Number')} <span style={{ color: '#6b6b73' }}>*</span>
           </label>
           {/* The input renders its own error styling and message, including the
               submit-time one we hand it, so there is no second FieldError here. */}
@@ -266,7 +264,7 @@ export default function AddressInputForm({ initialData, onSave, onCancel }) {
               {t('Address Label')} <span style={opt}>{t('optional')}</span>
             </label>
             <div className="relative">
-              <Tag size={13} className="absolute start-3 top-[13px] pointer-events-none" style={{ color: 'rgb(196,167,254)' }} />
+              <Tag size={13} className="absolute start-3 top-[13px] pointer-events-none" style={{ color: '#6b6b73' }} />
               <input
                 name="addressLabel"
                 value={form.addressLabel}
@@ -280,7 +278,7 @@ export default function AddressInputForm({ initialData, onSave, onCancel }) {
 
           <label
             className="flex items-center gap-3 cursor-pointer rounded-xl px-4 py-3"
-            style={{ background: 'rgba(196,167,254,0.12)', border: '1px solid rgba(216,180,254,0.3)' }}
+            style={{ background: '#f6f5f2', border: '1px solid #ececec' }}
           >
             <input
               type="checkbox"
@@ -288,9 +286,9 @@ export default function AddressInputForm({ initialData, onSave, onCancel }) {
               checked={form.isDefault}
               onChange={set}
               className="w-4 h-4 rounded"
-              style={{ accentColor: 'rgb(126,105,230)' }}
+              style={{ accentColor: '#111114' }}
             />
-            <span className="text-[12px] font-semibold" style={{ color: '#3b0764' }}>{t('Set as primary address')}</span>
+            <span className="text-[13px] font-medium text-[#111114]">{t('Set as primary address')}</span>
           </label>
         </div>
 
@@ -321,11 +319,11 @@ export default function AddressInputForm({ initialData, onSave, onCancel }) {
             type="button"
             onClick={onCancel}
             disabled={saving}
-            className="flex-1 py-3 rounded-full text-[11px] font-bold uppercase tracking-[0.12em] transition-all active:scale-[0.98] disabled:opacity-40"
+            className="flex-1 h-12 rounded-full text-[14px] font-semibold transition-colors hover:bg-[#f6f5f2] active:scale-[0.98] disabled:opacity-40"
             style={{
-              border: '1px solid rgba(216,180,254,0.45)',
-              color: 'rgb(126,105,230)',
-              background: 'rgba(255,255,255,0.6)',
+              border: '1px solid #d9d9de',
+              color: '#111114',
+              background: '#ffffff',
             }}
           >
             {t('Cancel')}
@@ -334,7 +332,7 @@ export default function AddressInputForm({ initialData, onSave, onCancel }) {
           <button
             type="submit"
             disabled={saving}
-            className="cl-gradient-btn flex-1 py-3 rounded-full text-white text-[11px] font-bold uppercase tracking-[0.12em] transition-all active:scale-[0.98] disabled:opacity-80 flex items-center justify-center gap-2 border-none shadow-none"
+            className="flex-1 h-12 rounded-full bg-[#111114] text-white text-[14px] font-semibold transition-colors hover:bg-[#2a2a31] active:scale-[0.98] disabled:opacity-70 flex items-center justify-center gap-2"
           >
             {saving ? (
               <>

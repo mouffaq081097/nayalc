@@ -139,7 +139,7 @@ export default function OrderConfirmation() {
             <p className="text-sm mb-6" style={{ color: 'rgba(59,7,100,0.55)' }}>{message}</p>
             <button
               onClick={() => router.push('/account/orders')}
-              className="cl-gradient-btn px-8 py-3 rounded-full text-[14px] font-semibold text-white"
+              className="h-11 px-8 rounded-full bg-[#111114] text-[14px] font-semibold text-white hover:bg-[#2a2a31]"
             >
               View my orders
             </button>

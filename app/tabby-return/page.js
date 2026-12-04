@@ -116,7 +116,7 @@ function TabbyReturn() {
           <div className="flex flex-col gap-3 pt-2">
             <button
               onClick={() => router.push('/checkout')}
-              className="cl-gradient-btn w-full py-3.5 rounded-full text-[14px] font-semibold"
+              className="w-full h-12 rounded-full bg-[#111114] text-[14px] font-semibold text-white hover:bg-[#2a2a31]"
             >
               {t('Return to checkout')}
             </button>

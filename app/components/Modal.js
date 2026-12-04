@@ -40,6 +40,9 @@ const Modal = ({ isOpen, onClose, title, children, noBodyPadding = false, size =
           bg-white border border-[#e5e5ea]
           animate-in slide-in-from-bottom-full md:slide-in-from-bottom-4 md:zoom-in-95 duration-300 z-50`}
         style={{ boxShadow: '0 8px 40px rgba(17,17,20,.12)' }}
+        role="dialog"
+        aria-modal="true"
+        aria-label={typeof title === 'string' && title ? title : undefined}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile grab handle */}
@@ -56,13 +59,7 @@ const Modal = ({ isOpen, onClose, title, children, noBodyPadding = false, size =
 
         {title && (
           <div className="px-6 pt-5 pb-4 border-b border-[#e5e5ea] sticky top-0 z-50 bg-white">
-            <div className="flex items-center gap-3 pe-10">
-              <div
-                className="w-1 h-6 rounded-full flex-shrink-0"
-                style={{ background: 'linear-gradient(180deg,#c087fc,#9869f7)' }}
-              />
-              <h2 className="text-[17px] font-semibold text-[#111114]">{title}</h2>
-            </div>
+            <h2 className="pe-10 text-[17px] font-semibold text-[#111114]">{title}</h2>
           </div>
         )}
 

@@ -6,8 +6,7 @@ import { Heart, ShoppingBag, Star, Plus, Check, Minus, Truck, ShieldCheck, Arrow
 import { useAuth } from '../context/AuthContext';
 import { useRouter } from 'next/navigation';
 import Modal from './Modal';
-import { Badge } from './ui/badge';
-import { motion } from 'framer-motion';
+import { headingFont } from './home/headingFont';
 import { MadeInFranceBadge, FranceFlag } from './MadeInFranceBadge';
 import { MadeInUAEBadge, UAEFlag } from './MadeInUAEBadge';
 import { getDeliveryInfo, getPreorderInfo, FREE_SHIPPING_FROM } from '../../lib/shipping';
@@ -244,37 +243,21 @@ const ProductCard = ({ id, slug, name, price, originalPrice, image, imageUrls = 
 
       {/* ── Quick View Modal ── */}
       <Modal isOpen={isQuickViewOpen} onClose={() => setIsQuickViewOpen(false)} title="" size="max-w-5xl" noBodyPadding>
-        <div className="grid md:grid-cols-2 gap-0 relative overflow-hidden">
-          {/* Left: image */}
-          <div
-            className="aspect-square relative flex items-center justify-center overflow-hidden"
-            style={{ background: '#ffffff' }}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5 }}
-              className="relative w-full h-full p-6"
-            >
-              <Image src={image || '/placeholder-image.jpg'} alt={seoAlt} fill className="object-contain" />
-            </motion.div>
-            <div className="absolute top-6 start-6 flex flex-col gap-2 z-10">
-              {isNew && <Badge className="text-white px-3 py-1 text-[9px] font-bold border-none rounded-full" style={{ background: 'var(--brand-gradient)' }}>{t('New')}</Badge>}
-              {isBestseller && <Badge className="text-white px-3 py-1 text-[9px] font-bold border-none rounded-full" style={{ background: 'var(--brand-gradient)' }}>{t('Best seller')}</Badge>}
+        <div className="grid md:grid-cols-2 gap-0 relative overflow-hidden bg-white">
+          {/* Left: the photo on the warm panel, as on the product page */}
+          <div className="aspect-square relative flex items-center justify-center overflow-hidden bg-[#f6f5f2]">
+            <Image src={image || '/placeholder-image.jpg'} alt={seoAlt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-contain p-10" />
+            <div className="absolute top-5 start-5 flex flex-col gap-2 z-10">
+              {isNew && <span className="rounded-full bg-[#111114] px-3 py-1 text-[11px] font-semibold text-white">{t('New')}</span>}
+              {isBestseller && <span className="rounded-full bg-[#111114] px-3 py-1 text-[11px] font-semibold text-white">{t('Best seller')}</span>}
             </div>
           </div>
 
-          {/* Right: info */}
-          <div className="p-10 md:p-14 flex flex-col justify-center" style={{ background: '#ffffff' }}>
-            <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.15, duration: 0.5 }}>
-              <div className="flex items-center gap-3 mb-4 flex-wrap">
-                <p
-                  className="text-[9px] font-bold flex items-center gap-3"
-                  style={{ color: 'var(--cl-text-soft)' }}
-                >
-                  <span className="w-8 h-px" style={{ background: 'linear-gradient(90deg, rgb(196,167,254), rgb(216,180,254))' }} />
-                  {brandName || 'Naya Lumière Cosmetics'}
-                </p>
+          {/* Right: the buying panel */}
+          <div className="p-7 md:p-10 flex flex-col justify-center">
+            <div>
+              <div className="flex items-center gap-3 mb-3 flex-wrap">
+                <p className="text-[13px] text-[#6b6b73]"><bdi>{brandName || 'Naya Lumière Cosmetics'}</bdi></p>
                 {brandName && /gern[eé]t/i.test(brandName) && (
                   <MadeInFranceBadge variant="light" />
                 )}
@@ -282,53 +265,39 @@ const ProductCard = ({ id, slug, name, price, originalPrice, image, imageUrls = 
                   <MadeInUAEBadge variant="light" />
                 )}
               </div>
-              <h2 className="font-serif text-4xl font-light italic leading-[1.1] mb-6" style={{ color: 'var(--cl-text-deep)' }}>{name}</h2>
+              <h2 className={`${headingFont} text-[22px] md:text-[28px] font-medium uppercase leading-[1.15] text-[#111114] mb-4`}><bdi>{name}</bdi></h2>
 
-              <div className="flex items-baseline gap-4 mb-8 pb-8" style={{ borderBottom: '1px solid var(--cl-glass-border)' }}>
-                <span
-                  className="text-3xl font-bold"
-                  style={{ backgroundImage: 'var(--brand-gradient)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}
-                >{formatAED(price)}</span>
-                {showComparePrice && <span className="text-lg line-through" style={{ color: 'var(--cl-text-muted)' }}>{formatAED(originalPrice)}</span>}
+              <div className="flex items-baseline gap-3 mb-5 pb-5 border-b border-[#ececec]">
+                <span className="text-[22px] font-semibold text-[#111114]">{formatAED(price)}</span>
+                {showComparePrice && <span className="text-[15px] line-through text-[#6b6b73]">{formatAED(originalPrice)}</span>}
               </div>
 
-              <p className="text-sm leading-[1.8] italic mb-8" style={{ color: 'var(--cl-text-light)' }}>
-                "{description || t('Experience the essence of transformative luxury beauty, formulated for radiance.')}"
-              </p>
+              {description && (
+                <p className="text-[14px] leading-relaxed text-[#4a4a52] mb-6 line-clamp-4" dir="auto">
+                  {String(description).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}
+                </p>
+              )}
 
-              <div className="flex gap-8 mb-8">
-                <div className="flex items-center gap-2.5 text-[9px] font-semibold" style={{ color: 'var(--cl-text-muted)' }}>
-                  <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: 'var(--cl-glass)', border: '1px solid var(--cl-glass-border)' }}>
-                    <Truck size={14} style={{ color: 'var(--cl-purple)' }} />
-                  </div>
-                  {t('Free shipping on {n}+ items', { n: FREE_SHIPPING_FROM })}
-                </div>
-                <div className="flex items-center gap-2.5 text-[9px] font-semibold" style={{ color: 'var(--cl-text-muted)' }}>
-                  <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: 'var(--cl-glass)', border: '1px solid var(--cl-glass-border)' }}>
-                    <ShieldCheck size={14} style={{ color: 'var(--cl-purple)' }} />
-                  </div>
-                  {t('Authentic Selection')}
-                </div>
-              </div>
+              <ul className="flex flex-wrap gap-x-6 gap-y-2 mb-6 text-[13px] text-[#4a4a52]">
+                <li className="flex items-center gap-2"><Truck size={16} strokeWidth={1.6} className="text-[#111114]" aria-hidden="true" />{t('Free shipping on {n}+ items', { n: FREE_SHIPPING_FROM })}</li>
+                <li className="flex items-center gap-2"><ShieldCheck size={16} strokeWidth={1.6} className="text-[#111114]" aria-hidden="true" />{t('100% authentic')}</li>
+              </ul>
 
-              <div className="flex items-center gap-4 mb-5">
-                <div
-                  className="flex items-center rounded-xl p-1"
-                  style={{ background: 'var(--cl-glass)', border: '1px solid var(--cl-glass-border)' }}
-                >
-                  <button onClick={() => setQuantity(Math.max(1, quantity - 1))} aria-label={t('Decrease quantity')} className="w-11 h-11 flex items-center justify-center transition-colors" style={{ color: 'var(--cl-text-light)' }}><Minus size={15} /></button>
-                  <span className="w-10 text-center text-sm font-bold" style={{ color: 'var(--cl-text-deep)' }}>{quantity}</span>
-                  <button onClick={() => setQuantity(quantity + 1)} aria-label={t('Increase quantity')} className="w-11 h-11 flex items-center justify-center transition-colors" style={{ color: 'var(--cl-text-light)' }}><Plus size={15} /></button>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="flex items-center rounded-full border border-[#d9d9de]">
+                  <button onClick={() => setQuantity(Math.max(1, quantity - 1))} aria-label={t('Decrease quantity')} className="w-11 h-12 flex items-center justify-center text-[#111114]"><Minus size={15} /></button>
+                  <span className="w-8 text-center text-[14px] font-semibold text-[#111114]">{quantity}</span>
+                  <button onClick={() => setQuantity(quantity + 1)} aria-label={t('Increase quantity')} className="w-11 h-12 flex items-center justify-center text-[#111114]"><Plus size={15} /></button>
                 </div>
                 <button
                   onClick={handleAddToCart}
                   disabled={!canBuy}
-                  className="cl-gradient-btn flex-1 h-14 text-[11px] font-semibold"
+                  className="flex-1 h-12 rounded-full bg-[#111114] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#2a2a31] disabled:bg-[#c9c9cf]"
                 >
                   {addedToCart ? (
                     <span className="flex items-center justify-center gap-2"><Check size={16} /> {t('Added')}</span>
                   ) : (
-                    `${preorderOnly ? t('Pre-order') : t('Add to bag')} — ${formatAED(Math.round(price * quantity * 100) / 100)}`
+                    `${preorderOnly ? t('Pre-order') : t('Add to bag')} · ${formatAED(Math.round(price * quantity * 100) / 100)}`
                   )}
                 </button>
               </div>
@@ -336,12 +305,12 @@ const ProductCard = ({ id, slug, name, price, originalPrice, image, imageUrls = 
               <Link
                 href={productUrl}
                 onClick={() => setIsQuickViewOpen(false)}
-                className="cl-gradient-btn flex items-center justify-center gap-2 py-3 text-[10px] font-semibold group"
+                className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#111114] underline underline-offset-4"
               >
                 {t('View full details')}
-                <ArrowRight size={13} className="flip-rtl group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" />
+                <ArrowRight size={14} className="flip-rtl" />
               </Link>
-            </motion.div>
+            </div>
           </div>
         </div>
       </Modal>

@@ -17,6 +17,8 @@ const nextConfig = {
     return [
       // The old order list (Cloud Luxe) was replaced by My account → Orders
       { source: '/orders', destination: '/account/orders', permanent: true },
+      { source: '/orders/:orderId', destination: '/account/orders/:orderId', permanent: true },
+      { source: '/account/dashboard', destination: '/account', permanent: true },
     ];
   },
   images: {
