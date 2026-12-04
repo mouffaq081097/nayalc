@@ -13,6 +13,12 @@ const nextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      // The old order list (Cloud Luxe) was replaced by My account → Orders
+      { source: '/orders', destination: '/account/orders', permanent: true },
+    ];
+  },
   images: {
     remotePatterns: [
       {

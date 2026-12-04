@@ -1,6 +1,7 @@
 import { cache } from 'react';
 import db from '@/lib/db';
 import BrandClient from './BrandClient';
+import FragranceComingSoonPage from '../../components/FragranceComingSoonPage';
 import Script from 'next/script';
 import { redirect } from 'next/navigation';
 import { slugify } from '@/lib/slugify';
@@ -73,6 +74,9 @@ export default async function Page({ params }) {
       redirect(`/brand/${slugify(brand.name)}`);
     }
   }
+
+  // The new fragrance line isn't on sale yet; the old perfumes are sold out
+  if (slug === 'naya-lumiere-perfumes') return <FragranceComingSoonPage />;
 
   const brand = await getBrandBySlug(slug);
 

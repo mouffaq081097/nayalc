@@ -266,7 +266,7 @@ const LoyaltyContent = () => {
                 {/* Footnote */}
                 <div className="mt-32 flex flex-col items-center gap-4 text-center opacity-30">
                     <div className="w-8 h-[1px] bg-gray-900" />
-                    <p className="text-[10px] font-bold text-gray-900">Naya Lumière Protocol</p>
+                    <p className="text-[10px] font-bold text-gray-900">Naya Rewards</p>
                 </div>
             </div>
         </div>

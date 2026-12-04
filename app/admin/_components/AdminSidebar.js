@@ -38,7 +38,7 @@ const MAIN_NAV = [
   },
   {
     to: '/admin/users', text: 'Customers', icon: Users,
-    children: [{ to: '/admin/sign-in-codes', text: 'Sign-in codes' }],
+    children: [{ to: '/admin/sign-in-codes', text: 'Sign-in codes' }, { to: '/admin/subscribers', text: 'Email sign-ups' }],
   },
   { to: '/admin/reports', text: 'Reports', icon: BarChart3 },
   { to: '/admin/chat', text: 'Inbox', icon: MessageSquare, badge: 'chats' },
