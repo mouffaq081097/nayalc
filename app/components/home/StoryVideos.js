@@ -8,11 +8,12 @@ import { useHomepageImage } from '../../hooks/useHomepageImages';
 import { headingFont } from './headingFont';
 import { useT } from '../../context/LocaleContext';
 
-const LAVENDER = 'rgb(147,104,236)';
+// Soft gold: the arrow sits on the black band
+const ACCENT = '#e9c99b';
 
 // Cloudinary serves a resized, auto-quality copy and a still frame for the poster
 const deliver = (src) => (src.includes('/video/upload/') ? src.replace('/video/upload/', '/video/upload/q_auto,w_1000/') : src);
-const posterOf = (src) => (src.includes('/video/upload/') ? src.replace('/video/upload/', '/video/upload/so_0,w_1000/').replace(/\.(mp4|mov|webm|m4v)$/i, '.jpg') : undefined);
+const posterOf = (src) => (src.includes('/video/upload/') ? src.replace('/video/upload/', '/video/upload/so_2,w_1000/').replace(/\.(mp4|mov|webm|m4v)$/i, '.jpg') : undefined);
 
 /** One tall video: plays muted on loop while on screen; the corner button pauses or plays it. */
 function VideoTile({ src, alt }) {
@@ -87,7 +88,7 @@ export function StoryVideos({ title, text, href }) {
           <Link href={href} className="group inline-block">
             <h2 className={`${headingFont} text-[28px] md:text-[44px] font-medium uppercase leading-[1.1] text-balance`}>
               {t(title)}
-              <svg width="18" height="30" viewBox="0 0 12 20" fill="none" stroke={LAVENDER} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="inline-block ms-3 -mt-1.5 md:-mt-2 align-middle flip-rtl transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
+              <svg width="18" height="30" viewBox="0 0 12 20" fill="none" stroke={ACCENT} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="inline-block ms-3 -mt-1.5 md:-mt-2 align-middle flip-rtl transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1">
                 <path d="M2 2l8 8-8 8" />
               </svg>
             </h2>

@@ -10,10 +10,11 @@ import { UAEFlag } from '../MadeInUAEBadge';
 import { formatAED, viewCountLabel } from '../../lib/utils';
 import { getDeliveryInfo, getPreorderInfo } from '@/lib/shipping';
 import { shortBrand } from '@/lib/seo';
+import { cardPhoto } from '@/lib/productPhoto';
 import { orderableQty, isPreorderOnly, shelfStock, leadDays } from '@/lib/backorderRules';
 import { useLocale } from '../../context/LocaleContext';
 
-const LAVENDER = 'rgb(147,104,236)';
+const ACCENT = '#8a6a3d';
 
 // Catalogue names repeat the brand the card already shows
 // ("GLYCO by Gernetic: Nourishing…" → "GLYCO Nourishing…"); the full name stays on the product page.
@@ -119,7 +120,7 @@ export function HomeProductCard({ product, tone = 'light', variant = 'panel' }) 
                 {tag && (
                   <span
                     className={`rounded-full px-2 py-[2px] text-[10.5px] font-semibold text-white ${!canBuy ? 'bg-gray-500' : ''}`}
-                    style={canBuy ? { background: LAVENDER } : undefined}
+                    style={canBuy ? { background: ACCENT } : undefined}
                   >
                     {tag}
                   </span>
@@ -142,7 +143,7 @@ export function HomeProductCard({ product, tone = 'light', variant = 'panel' }) 
         {tag && (
           <span
             className={`absolute z-10 top-3 end-3 md:top-4 md:end-4 rounded-full px-2 py-[3px] text-[10.5px] font-semibold text-white ${!canBuy ? 'bg-gray-500' : ''} ${gallery ? 'hidden' : ''}`}
-            style={canBuy ? { background: LAVENDER } : undefined}
+            style={canBuy ? { background: ACCENT } : undefined}
           >
             {tag}
           </span>
@@ -151,7 +152,7 @@ export function HomeProductCard({ product, tone = 'light', variant = 'panel' }) 
         {/* On phones the photo keeps its own 3:4 box and the panel grows below it for the bag and price */}
         <div className={`relative ${gallery ? 'flex-1 min-h-0 mx-[12%] my-6 md:mx-[14%] md:my-8' : 'aspect-[3/4] mx-[6%] my-2 md:aspect-auto md:flex-1 md:min-h-0 md:mx-[8%] md:mt-3.5 md:mb-3'}`}>
           <Image
-            src={gallery ? shown : product.imageUrl || '/placeholder-image.jpg'}
+            src={cardPhoto(gallery ? shown : product.imageUrl || '/placeholder-image.jpg')}
             alt={product.altText || `${product.name} - ${shortBrand(brand)}`}
             fill
             sizes="(max-width: 768px) 45vw, 23vw"

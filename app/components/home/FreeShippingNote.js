@@ -6,7 +6,7 @@ import { useCart } from '../../context/CartContext';
 import { FREE_SHIPPING_FROM } from '@/lib/shipping';
 import { useLocale } from '../../context/LocaleContext';
 
-const LAVENDER = 'rgb(147,104,236)';
+const ACCENT = '#8a6a3d';
 
 /**
  * A slim line under the hero once the bag has something in it: how many more
@@ -29,8 +29,8 @@ export function FreeShippingNote() {
       <Container wide className="py-3 flex flex-wrap items-center gap-x-4 gap-y-2">
         <span className="w-8 h-8 shrink-0 rounded-full bg-gray-100 flex items-center justify-center">
           {needed === 0
-            ? <Check size={16} strokeWidth={2} style={{ color: LAVENDER }} />
-            : <Truck size={16} strokeWidth={1.75} style={{ color: LAVENDER }} />}
+            ? <Check size={16} strokeWidth={2} style={{ color: ACCENT }} />
+            : <Truck size={16} strokeWidth={1.75} style={{ color: ACCENT }} />}
         </span>
         <p className="text-[13px] text-gray-700 min-w-0">
           {needed === 0
@@ -44,7 +44,7 @@ export function FreeShippingNote() {
             })}
         </p>
         <span className="hidden sm:block h-1.5 w-32 rounded-full bg-gray-100 overflow-hidden" aria-hidden="true">
-          <span className="block h-full rounded-full transition-[width] duration-500" style={{ width: `${progress * 100}%`, background: LAVENDER }} />
+          <span className="block h-full rounded-full transition-[width] duration-500" style={{ width: `${progress * 100}%`, background: ACCENT }} />
         </span>
         <button type="button" onClick={openCart} className="ms-auto text-[13px] font-medium text-gray-900 underline underline-offset-4 decoration-gray-300 hover:decoration-gray-900">
           {t('View bag')}

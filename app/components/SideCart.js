@@ -15,7 +15,7 @@ import { cardName } from './home/HomeProductCard';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { useLocale, useT } from '../context/LocaleContext';
 
-const LAVENDER = 'rgb(147,104,236)';
+const ACCENT = '#8a6a3d';
 
 function Item({ item, onRemove, onQty, onNavigate }) {
   const t = useT();
@@ -252,7 +252,7 @@ export default function SideCart() {
                       {toFree > 0
                         ? rich('Add {more} for free delivery.', { more: <b className="font-semibold text-[#111114]">{t(toFree === 1 ? '{n} more item' : '{n} more items', { n: toFree })}</b> })
                         : (
-                          <span key="unlocked" style={{ color: LAVENDER }} className="inline-flex items-center gap-1.5 font-semibold nl-pop">
+                          <span key="unlocked" style={{ color: ACCENT }} className="inline-flex items-center gap-1.5 font-semibold nl-pop">
                             <Check size={14} strokeWidth={2.5} aria-hidden="true" />{t('Free delivery unlocked.')}
                           </span>
                         )}
@@ -260,7 +260,7 @@ export default function SideCart() {
                     <div className="h-1 overflow-hidden rounded-full bg-[#ececec]" aria-hidden="true">
                       <div
                         className="h-full rounded-full transition-[width] duration-700 ease-out"
-                        style={{ width: `${Math.min(100, (count / FREE_SHIPPING_FROM) * 100)}%`, background: toFree > 0 ? '#111114' : LAVENDER }}
+                        style={{ width: `${Math.min(100, (count / FREE_SHIPPING_FROM) * 100)}%`, background: toFree > 0 ? '#111114' : ACCENT }}
                       />
                     </div>
                   </div>

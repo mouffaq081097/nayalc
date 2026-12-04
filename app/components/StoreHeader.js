@@ -5,7 +5,7 @@ import { ListChecks } from 'lucide-react';
 import { ListingHeader } from './ListingHeader';
 import { useT } from '../context/LocaleContext';
 
-const LAVENDER = 'rgb(147,104,236)';
+const ACCENT = '#8a6a3d';
 
 /**
  * Header for the store pages (Skincare, Fragrance, New arrivals, Sales): the
@@ -22,7 +22,7 @@ export default function StoreHeader({ title = 'Store', subtitle }) {
         href="/skin-quiz"
         className="mt-1 inline-flex items-center gap-2 text-[13px] font-medium text-[#111114] underline underline-offset-4 decoration-gray-300 hover:decoration-gray-900"
       >
-        <ListChecks size={15} style={{ color: LAVENDER }} />
+        <ListChecks size={15} style={{ color: ACCENT }} />
         {t('Not sure what suits your skin? Take the skin quiz')}
       </Link>
     </ListingHeader>

@@ -8,6 +8,7 @@ import { SectionHeading } from './SectionHeading';
 import { orderableQty } from '@/lib/backorderRules';
 import { byBest } from '@/lib/ritualRules';
 import { useT } from '../../context/LocaleContext';
+import { cardPhoto } from '@/lib/productPhoto';
 
 /**
  * The skin concerns from Admin → Concerns as round photo tiles, like the
@@ -29,8 +30,8 @@ export function ShopByConcern() {
     .filter((c) => c.count > 0);
   if (tiles.length < 3) return null;
 
-  const tile = 'group flex w-[84px] md:w-[112px] flex-col items-center text-center';
-  const circle = 'relative w-[72px] h-[72px] md:w-[96px] md:h-[96px] rounded-full overflow-hidden ring-1 ring-transparent transition-all duration-300 group-hover:ring-[#111114]';
+  const tile = 'group flex w-[100px] md:w-[136px] flex-col items-center text-center';
+  const circle = 'relative w-[88px] h-[88px] md:w-[116px] md:h-[116px] rounded-full overflow-hidden ring-1 ring-transparent transition-all duration-300 group-hover:ring-[#111114]';
 
   return (
     <section className="py-8 md:py-12 bg-white">
@@ -42,12 +43,13 @@ export function ShopByConcern() {
               <Link href={`/all-products?concern=${encodeURIComponent(c.slug || c.id)}`} className={tile}>
                 <span className={`${circle} bg-[#f6f5f2]`}>
                   {c.image && (
-                    <Image src={c.image} alt="" fill sizes="(min-width: 768px) 96px, 72px"
+                    <Image src={cardPhoto(c.image)} alt="" fill sizes="(min-width: 768px) 116px, 88px"
                       className="object-contain p-2.5 md:p-3 mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.08]" />
                   )}
                 </span>
                 <span className="mt-2.5 text-[12.5px] md:text-[13.5px] leading-tight text-[#111114] line-clamp-2">{t(c.name)}</span>
-                <span className="mt-1 text-[11px] md:text-[11.5px] text-[#6b6b73]">{t(c.count === 1 ? '{n} product' : '{n} products', { n: c.count })}</span>
+                {/* A count of 1 or 2 makes the range look thin, so it only shows from 3 */}
+                {c.count >= 3 && <span className="mt-1 text-[11px] md:text-[11.5px] text-[#6b6b73]">{t('{n} products', { n: c.count })}</span>}
               </Link>
             </li>
           ))}

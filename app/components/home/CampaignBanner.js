@@ -8,7 +8,7 @@ import { Container } from '../ui/Container';
 import { headingFont } from './headingFont';
 import { useT } from '../../context/LocaleContext';
 
-const LAVENDER = 'rgb(147,104,236)';
+const ACCENT = '#8a6a3d';
 
 function remaining(endsAt) {
   const ms = Math.max(0, new Date(endsAt).getTime() - Date.now());
@@ -65,7 +65,7 @@ export function CampaignBanner({ campaign }) {
       <Container wide>
         <div className="grid md:grid-cols-2 rounded-[24px] overflow-hidden bg-[#f5f5f6]">
           <div className="order-2 md:order-1 flex flex-col justify-center gap-4 p-6 md:p-10 lg:p-12">
-            <p className="text-[11px] font-semibold tracking-[0.14em] uppercase" style={{ color: LAVENDER }}>
+            <p className="text-[11px] font-semibold tracking-[0.14em] uppercase" style={{ color: ACCENT }}>
               {campaign.showCountdown ? t('Ends soon') : t('Limited time')}
             </p>
             <h2 className={`${headingFont} text-[26px] md:text-[40px] font-medium uppercase leading-[1.1] text-[#111114] text-balance`}>

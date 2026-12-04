@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useT } from '../../context/LocaleContext';
 import { headingFont } from './headingFont';
 
-const LAVENDER = 'rgb(147,104,236)';
+const ACCENT = '#8a6a3d';
 
 /**
  * The header every homepage section shares: a big centred uppercase title,
@@ -18,7 +18,7 @@ export function SectionHeading({ eyebrow, title, href, linkLabel, external = fal
   return (
     <div className="mb-5 md:mb-7 flex flex-col items-center text-center gap-2">
       {eyebrow && (
-        <p className="text-[11.5px] font-semibold tracking-[0.14em] uppercase" style={{ color: dark ? '#d8c8ff' : LAVENDER }}>
+        <p className="text-[11.5px] font-semibold tracking-[0.14em] uppercase" style={{ color: dark ? '#e9c99b' : ACCENT }}>
           {t(eyebrow)}
         </p>
       )}

@@ -63,7 +63,7 @@ function SearchList({ items, onPick }) {
               {p.imageUrl && <Image src={p.imageUrl} alt="" fill sizes="72px" className="object-contain p-1.5 mix-blend-multiply" />}
             </span>
             <span className="min-w-0">
-              <span className="block text-[12px] font-medium uppercase tracking-wide" style={{ color: 'rgb(147,104,236)' }}>
+              <span className="block text-[12px] font-medium uppercase tracking-wide" style={{ color: '#8a6a3d' }}>
                 {p.isBestseller ? t('Best seller') : shortBrand(p.brandName)}
               </span>
               <span className="block text-[14px] leading-snug text-[#6b6b73] group-hover:text-[#111114] line-clamp-2"><bdi>{cardName(p.name)}</bdi></span>
@@ -278,7 +278,7 @@ const Header = forwardRef((_, ref) => {
                       </span>
                     </div>
                     <p className="mx-6 mb-1 text-[12px] text-[#5a5a64]">
-                      {t('{tier} member', { tier: t(tier) })} · <span className="font-semibold" style={{ color: 'rgb(147,104,236)' }}>{t('{n} points', { n: points.toLocaleString('en-US') })}</span>
+                      {t('{tier} member', { tier: t(tier) })} · <span className="font-semibold" style={{ color: '#8a6a3d' }}>{t('{n} points', { n: points.toLocaleString('en-US') })}</span>
                     </p>
 
                     {/* Plain links between thin rules */}
@@ -308,7 +308,7 @@ const Header = forwardRef((_, ref) => {
             >
               <ShoppingBag size={20} strokeWidth={1.6} />
               {cartCount > 0 && (
-                <span key={cartCount} className="nl-pop absolute end-0 top-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-semibold text-white" style={{ background: 'rgb(147,104,236)' }}>
+                <span key={cartCount} className="nl-pop absolute end-0 top-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-semibold text-white" style={{ background: '#111114' }}>
                   {cartCount > 9 ? '9+' : cartCount}
                 </span>
               )}
@@ -490,7 +490,7 @@ const Header = forwardRef((_, ref) => {
 
                     return (
                       <li key={item.href}>
-                        <button type="button" onClick={() => go(item.href)} className={row} style={item.highlight ? { color: 'rgb(147,104,236)' } : undefined}>
+                        <button type="button" onClick={() => go(item.href)} className={row} style={item.highlight ? { color: '#8a6a3d' } : undefined}>
                           {label}
                         </button>
                       </li>

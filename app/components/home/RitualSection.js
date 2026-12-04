@@ -13,8 +13,9 @@ import { formatAED } from '../../lib/utils';
 import { buildRitual } from '@/lib/ritualRules';
 import { FREE_SHIPPING_FROM } from '@/lib/shipping';
 import { useT } from '../../context/LocaleContext';
+import { cardPhoto } from '@/lib/productPhoto';
 
-const LAVENDER = 'rgb(147,104,236)';
+const ACCENT = '#8a6a3d';
 const isGernetic = (p) => /gern[eé]t/i.test(p.brand || p.brandName || '');
 
 /**
@@ -24,7 +25,10 @@ const isGernetic = (p) => /gern[eé]t/i.test(p.brand || p.brandName || '');
  * collection that lands in the wrong one). "Swap" shows the step's next
  * product; one button adds all three. Hidden unless every step has a product.
  */
-export function RitualSection() {
+// `underBanner`: placed straight under the GERnétic banner, which already
+// carries the title ("Care for every step of your ritual"), so the section
+// drops its own heading and reads as the banner's second half.
+export function RitualSection({ underBanner = false }) {
   const { products, categories, loading } = useAppContext();
   const { addToCart } = useContext(CartContext);
   const t = useT();
@@ -59,15 +63,22 @@ export function RitualSection() {
   };
 
   return (
-    <section aria-label={t('Your GERnétic ritual')} className="bg-[#f6f5f2] py-8 md:py-10">
+    <section aria-label={t('Your GERnétic ritual')} className={`bg-[#f6f5f2] ${underBanner ? 'pt-6 pb-8 md:pt-8 md:pb-12' : 'py-8 md:py-10'}`}>
       <Container wide>
-        <div className="mb-5 md:mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-          <div>
-            <p className="text-[11.5px] font-semibold tracking-[0.14em] uppercase" style={{ color: LAVENDER }}>{t('Your GERnétic ritual')}</p>
-            <h3 className={`${headingFont} mt-1.5 text-[20px] md:text-[26px] font-medium uppercase leading-tight text-[#111114]`}>{t('Cleanse, treat, protect')}</h3>
+        {underBanner ? (
+          <p className="mb-4 md:mb-5 text-[13px] text-[#6b6b73]">
+            <span className="font-semibold uppercase tracking-[0.14em] text-[11.5px] me-2" style={{ color: ACCENT }}>{t('Your GERnétic ritual')}</span>
+            {t('The best seller for each step. Swap any of them.')}
+          </p>
+        ) : (
+          <div className="mb-5 md:mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+            <div>
+              <p className="text-[11.5px] font-semibold tracking-[0.14em] uppercase" style={{ color: ACCENT }}>{t('Your GERnétic ritual')}</p>
+              <h3 className={`${headingFont} mt-1.5 text-[20px] md:text-[26px] font-medium uppercase leading-tight text-[#111114]`}>{t('Cleanse, treat, protect')}</h3>
+            </div>
+            <p className="text-[13px] text-[#6b6b73]">{t('The best seller for each step. Swap any of them.')}</p>
           </div>
-          <p className="text-[13px] text-[#6b6b73]">{t('The best seller for each step. Swap any of them.')}</p>
-        </div>
+        )}
 
         <ol className="grid gap-3 md:grid-cols-3 md:gap-4">
           {steps.map((s, i) => {
@@ -77,11 +88,11 @@ export function RitualSection() {
               <li key={s.key} className="bg-white p-3 md:p-5 flex md:flex-col gap-4">
                 <Link href={href} className="relative w-[88px] h-[88px] md:w-full md:h-auto md:aspect-[4/3] shrink-0 bg-[#f6f5f2]">
                   {p.imageUrl && (
-                    <Image src={p.imageUrl} alt="" fill sizes="(min-width: 768px) 30vw, 88px" className="object-contain p-2 md:p-[12%] mix-blend-multiply" />
+                    <Image src={cardPhoto(p.imageUrl)} alt="" fill sizes="(min-width: 768px) 30vw, 88px" className="object-contain p-2 md:p-[12%] mix-blend-multiply" />
                   )}
                 </Link>
                 <div className="min-w-0 flex-1 flex flex-col">
-                  <p className="text-[10.5px] md:text-[11px] font-semibold uppercase tracking-[0.14em]" style={{ color: LAVENDER }}>
+                  <p className="text-[10.5px] md:text-[11px] font-semibold uppercase tracking-[0.14em]" style={{ color: ACCENT }}>
                     {t('Step {n}', { n: i + 1 })} · {t(s.label)}
                   </p>
                   <Link href={href} className="mt-1 text-[14px] md:text-[15px] font-semibold leading-snug text-[#111114] line-clamp-2 hover:underline underline-offset-2">

@@ -13,14 +13,15 @@ import { getDeliveryInfo, getPreorderInfo, FREE_SHIPPING_FROM } from '../../lib/
 import { isPreorderOnly, leadDays } from '../../lib/backorderRules';
 import { formatAED, viewCountLabel } from '../lib/utils';
 import { shortBrand } from '@/lib/seo';
+import { cardPhoto } from '@/lib/productPhoto';
 import { cardName } from './home/HomeProductCard';
 import { useSignIn } from '@/app/context/SignInContext';
 import { useLocale } from '@/app/context/LocaleContext';
 import { isInGuestWishlist, toggleGuestWishlist, GUEST_WISHLIST_EVENT } from '@/lib/guestWishlist';
 import { guestSavedToast } from './GuestWishlist';
 
-// Cloud Luxe accent for card badges (rank, best seller, saving)
-const LAVENDER = 'rgb(147,104,236)';
+// warm bronze accent for card badges (rank, best seller, saving)
+const ACCENT = '#8a6a3d';
 
 // Live, UAE-cutoff-accurate delivery estimate — the exact same calculation the
 // product detail page uses (lib/shipping.getDeliveryInfo), so the two never disagree.
@@ -69,7 +70,8 @@ const ProductCard = ({ id, slug, name, price, originalPrice, image, imageUrls = 
   const hasReviews = Number(reviewCount) > 0 && rating > 0;
   const isFrench = !!brandName && /gern[eé]t/i.test(brandName);
   const isEmirati = !!brandName && /naya\s*lumi[eè]?re?\s*perfumes?/i.test(brandName);
-  const displayImage = (isHovered && imageUrls.length > 1) ? imageUrls[1] : (image || (imageUrls.length > 0 ? imageUrls[0] : '/placeholder-image.jpg'));
+  // Trimmed by Cloudinary so every product fills the card the same way (lib/productPhoto.js)
+  const displayImage = cardPhoto((isHovered && imageUrls.length > 1) ? imageUrls[1] : (image || (imageUrls.length > 0 ? imageUrls[0] : '/placeholder-image.jpg')));
   const secondImage = imageUrls.length > 1 ? imageUrls[1] : null;
 
   // One tag, top-right: sold out › pre-order › rank › best seller › new (no discount badge — the old price shows it)
@@ -157,14 +159,14 @@ const ProductCard = ({ id, slug, name, price, originalPrice, image, imageUrls = 
           )}
           {/* The Crystal Bar is made by hand */}
           {name && /crystal\s*bar/i.test(name) && (
-            <p className="relative mt-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] pointer-events-none" style={{ color: LAVENDER }}>
+            <p className="relative mt-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] pointer-events-none" style={{ color: ACCENT }}>
               {t('Homemade')}
             </p>
           )}
           {tag && (
             <span
               className={`absolute z-10 top-3 end-3 md:top-4 md:end-4 rounded-full px-2 py-[3px] text-[10.5px] font-semibold ${tag.muted ? 'bg-gray-500 text-white' : tag.soft ? 'text-[#5b3fc4]' : 'text-white'}`}
-              style={tag.muted ? undefined : { background: tag.soft ? 'rgba(147,104,236,0.14)' : LAVENDER }}
+              style={tag.muted ? undefined : { background: tag.soft ? 'rgba(147,104,236,0.14)' : ACCENT }}
             >
               {tag.label}
             </span>
@@ -246,7 +248,7 @@ const ProductCard = ({ id, slug, name, price, originalPrice, image, imageUrls = 
         <div className="grid md:grid-cols-2 gap-0 relative overflow-hidden bg-white">
           {/* Left: the photo on the warm panel, as on the product page */}
           <div className="aspect-square relative flex items-center justify-center overflow-hidden bg-[#f6f5f2]">
-            <Image src={image || '/placeholder-image.jpg'} alt={seoAlt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-contain p-10" />
+            <Image src={cardPhoto(image || '/placeholder-image.jpg')} alt={seoAlt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-contain p-10" />
             <div className="absolute top-5 start-5 flex flex-col gap-2 z-10">
               {isNew && <span className="rounded-full bg-[#111114] px-3 py-1 text-[11px] font-semibold text-white">{t('New')}</span>}
               {isBestseller && <span className="rounded-full bg-[#111114] px-3 py-1 text-[11px] font-semibold text-white">{t('Best seller')}</span>}

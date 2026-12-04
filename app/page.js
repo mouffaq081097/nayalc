@@ -42,10 +42,10 @@ export default async function HomePage() {
     const reviews = highlights.length >= MIN_REVIEW_HIGHLIGHTS ? highlights : [];
 
     return (
-        // After Pitaka: the GERnétic range right after the hero (returning customers'
-        // own rows first); the Zorah photo is followed by its products and the new
-        // fragrance line is a "coming soon" band; the GERnétic banner leads into its buyable ritual. The
-        // footer (Footer.js) closes with "Glow with Naya Lumière".
+        // After Pitaka, one block per range and no repeats: best sellers, the
+        // GERnétic banner with its buyable ritual right under it, help choosing,
+        // Zorah, the coming-soon fragrance line, then story, journal and Instagram.
+        // The footer (Footer.js) closes with "Glow with Naya Lumière".
         <div className="flex flex-col bg-white min-h-screen">
             <HeroSection dbSlides={dbSlides} />
 
@@ -55,26 +55,19 @@ export default async function HomePage() {
             {/* Only with items in the bag */}
             <FreeShippingNote />
 
-            {/* Delivery, returns and Tabby, before anyone opens a product */}
+            {/* Delivery, authenticity and Tabby, before anyone opens a product */}
             <ServiceFacts />
 
             {/* Returning customers: their own products first (each row only when it applies) */}
             <BuyAgainShelf />
             <RecentlyViewedShelf />
 
-            {/* GERnétic first: the brand's range straight after the hero */}
-            <BrandProducts brand="gernetic" title="Explore GERnétic skincare" cardVariant="gallery" />
-
             {/* Only while a campaign is live */}
             <CampaignBanner campaign={campaign} />
 
             <BestSellers />
 
-            {/* Help choosing, then what customers say */}
-            <ShopByConcern />
-            <CustomerReviews reviews={reviews} />
-
-            {/* GERnétic */}
+            {/* GERnétic: the banner and its three steps read as one section */}
             <FeatureBanner
                 desktopSlot="gernetic_range_desktop"
                 mobileSlot="gernetic_range_mobile"
@@ -86,11 +79,11 @@ export default async function HomePage() {
                 text="Cleanse, treat, protect: the full GERnétic range, from the cleansing milk to the night cream."
                 cta={{ label: 'Shop the range', href: '/brand/gernetic-international' }}
             />
-            {/* The banner's three steps, each with a product, to add in one tap */}
-            <RitualSection />
+            <RitualSection underBanner />
 
-            {/* Naya Lumière's new fragrance line (Timashki, Osaima, Manar): coming soon */}
-            <ComingSoonFragrances />
+            {/* Help choosing, then what customers say (hidden until there are enough reviews) */}
+            <ShopByConcern />
+            <CustomerReviews reviews={reviews} />
 
             {/* Zorah */}
             <BrandPhotoBanner
@@ -101,6 +94,9 @@ export default async function HomePage() {
                 ctaLabel="Shop Zorah"
             />
             <BrandProducts brand="zorah" />
+
+            {/* Naya Lumière's new fragrance line (Timashki, Osaima, Manar): coming soon */}
+            <ComingSoonFragrances />
 
             {/* Story band with two videos (Admin → Homepage images → Story videos); hidden until one is uploaded */}
             <StoryVideos

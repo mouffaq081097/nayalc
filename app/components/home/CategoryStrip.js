@@ -6,6 +6,7 @@ import { Container } from '../ui/Container';
 import { useAppContext } from '../../context/AppContext';
 import { orderableQty } from '@/lib/backorderRules';
 import { useT } from '../../context/LocaleContext';
+import { cardPhoto } from '@/lib/productPhoto';
 
 const MAX = 10;
 // The newest products in the shop (highest ids) mark their collections "New in"
@@ -28,8 +29,8 @@ function StripPlaceholder() {
       <Container wide>
         <ul className="flex gap-3 md:gap-6 overflow-hidden -mx-4 px-4 sm:mx-0 sm:px-0 py-5 md:py-7 md:justify-center animate-pulse motion-reduce:animate-none">
           {Array.from({ length: 7 }).map((_, i) => (
-            <li key={i} className="shrink-0 flex w-[84px] md:w-[116px] flex-col items-center">
-              <span className="w-[72px] h-[72px] md:w-[96px] md:h-[96px] rounded-full bg-[#f6f5f2]" />
+            <li key={i} className="shrink-0 flex w-[100px] md:w-[136px] flex-col items-center">
+              <span className="w-[88px] h-[88px] md:w-[116px] md:h-[116px] rounded-full bg-[#f6f5f2]" />
               <span className="mt-2.5 h-3 w-14 bg-[#eeece8]" />
               <span className="mt-2 h-2.5 w-10 bg-[#f1efeb]" />
             </li>
@@ -76,21 +77,21 @@ export function CategoryStrip() {
         <ul className="flex gap-3 md:gap-6 overflow-x-auto snap-x snap-mandatory -mx-4 px-4 sm:mx-0 sm:px-0 py-5 md:py-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:justify-center-safe">
           {items.map((c) => (
             <li key={c.id} className="snap-start shrink-0">
-              <Link href={c.href} className="group flex w-[84px] md:w-[116px] flex-col items-center text-center">
-                <span className="relative w-[72px] h-[72px] md:w-[96px] md:h-[96px] rounded-full bg-[#f6f5f2] overflow-hidden ring-1 ring-transparent transition-all duration-300 group-hover:ring-[#111114]">
+              <Link href={c.href} className="group flex w-[100px] md:w-[136px] flex-col items-center text-center">
+                <span className="relative w-[88px] h-[88px] md:w-[116px] md:h-[116px] rounded-full bg-[#f6f5f2] overflow-hidden ring-1 ring-transparent transition-all duration-300 group-hover:ring-[#111114]">
                   <Image
-                    src={c.image}
+                    src={cardPhoto(c.image)}
                     alt=""
                     fill
-                    sizes="(min-width: 768px) 96px, 72px"
+                    sizes="(min-width: 768px) 116px, 88px"
                     className="object-contain p-2.5 md:p-3 mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.08] group-hover:-translate-y-0.5"
                   />
                 </span>
-                <span className="mt-2.5 text-[12.5px] md:text-[13.5px] leading-tight text-[#111114] line-clamp-2">{t(c.name)}</span>
+                <span className="mt-2.5 text-[12.5px] md:text-[13.5px] leading-tight text-[#111114] line-clamp-3">{t(c.name)}</span>
                 {c.isNew ? (
-                  <span className="mt-1 text-[10.5px] md:text-[11px] font-semibold uppercase tracking-[0.12em] text-[rgb(147,104,236)]">{t('New in')}</span>
+                  <span className="mt-1 text-[10.5px] md:text-[11px] font-semibold uppercase tracking-[0.12em] text-[#8a6a3d]">{t('New in')}</span>
                 ) : (
-                  <span className="mt-1 text-[11px] md:text-[11.5px] text-[#6b6b73]">{t(c.count === 1 ? '{n} product' : '{n} products', { n: c.count })}</span>
+                  c.count >= 3 && <span className="mt-1 text-[11px] md:text-[11.5px] text-[#6b6b73]">{t('{n} products', { n: c.count })}</span>
                 )}
               </Link>
             </li>

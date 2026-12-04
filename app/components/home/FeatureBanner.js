@@ -9,7 +9,7 @@ import { headingFont } from './headingFont';
 import { slugify } from '@/lib/slugify';
 import { useT } from '../../context/LocaleContext';
 
-const LAVENDER = 'rgb(147,104,236)';
+const ACCENT = '#8a6a3d';
 
 // `className` places the block; the copy itself follows the page's direction
 function Copy({ eyebrow, title, text, cta, dark, className = '' }) {
@@ -17,7 +17,7 @@ function Copy({ eyebrow, title, text, cta, dark, className = '' }) {
   return (
     <div className={`grid gap-3 md:gap-3.5 max-w-[520px] ${className}`}>
       {eyebrow && (
-        <span className="text-[11.5px] font-semibold tracking-[0.14em] uppercase" style={{ color: dark ? '#d8c8ff' : LAVENDER }}>
+        <span className="text-[11.5px] font-semibold tracking-[0.14em] uppercase" style={{ color: dark ? '#e9c99b' : ACCENT }}>
           {t(eyebrow)}
         </span>
       )}
