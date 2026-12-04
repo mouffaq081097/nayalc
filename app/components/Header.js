@@ -304,7 +304,7 @@ const Header = forwardRef((_, ref) => {
             >
               <ShoppingBag size={20} strokeWidth={1.6} />
               {cartCount > 0 && (
-                <span className="absolute end-0 top-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-semibold text-white" style={{ background: 'rgb(147,104,236)' }}>
+                <span key={cartCount} className="nl-pop absolute end-0 top-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-semibold text-white" style={{ background: 'rgb(147,104,236)' }}>
                   {cartCount > 9 ? '9+' : cartCount}
                 </span>
               )}

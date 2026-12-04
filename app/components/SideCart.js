@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Minus, Plus, Trash2, ChevronDown, ChevronLeft, ChevronRight, ShoppingBag } from 'lucide-react';
+import { X, Minus, Plus, Trash2, ChevronDown, ChevronLeft, ChevronRight, ShoppingBag, Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useAppContext } from '../context/AppContext';
 import { calcShipping, formatShipping, FREE_SHIPPING_FROM } from '@/lib/shipping';
@@ -246,11 +246,24 @@ export default function SideCart() {
 
                 {/* Total + checkout */}
                 <div className="shrink-0 border-t border-[#ececec] px-6 pt-4 pb-[calc(16px+env(safe-area-inset-bottom,0px))]">
-                  <p className="mb-3 text-[12.5px] text-[#6b6b73]">
-                    {toFree > 0
-                      ? rich('Add {more} for free delivery.', { more: <b className="font-semibold text-[#111114]">{t(toFree === 1 ? '{n} more item' : '{n} more items', { n: toFree })}</b> })
-                      : <span style={{ color: LAVENDER }} className="font-semibold">{t('Free delivery unlocked.')}</span>}
-                  </p>
+                  {/* Progress toward free delivery; turns into a small "unlocked" moment */}
+                  <div className="mb-3" aria-live="polite">
+                    <p className="mb-2 flex items-center gap-1.5 text-[12.5px] text-[#6b6b73]">
+                      {toFree > 0
+                        ? rich('Add {more} for free delivery.', { more: <b className="font-semibold text-[#111114]">{t(toFree === 1 ? '{n} more item' : '{n} more items', { n: toFree })}</b> })
+                        : (
+                          <span key="unlocked" style={{ color: LAVENDER }} className="inline-flex items-center gap-1.5 font-semibold nl-pop">
+                            <Check size={14} strokeWidth={2.5} aria-hidden="true" />{t('Free delivery unlocked.')}
+                          </span>
+                        )}
+                    </p>
+                    <div className="h-1 overflow-hidden rounded-full bg-[#ececec]" aria-hidden="true">
+                      <div
+                        className="h-full rounded-full transition-[width] duration-700 ease-out"
+                        style={{ width: `${Math.min(100, (count / FREE_SHIPPING_FROM) * 100)}%`, background: toFree > 0 ? '#111114' : LAVENDER }}
+                      />
+                    </div>
+                  </div>
                   {showBreakdown && (
                     <dl className="mb-3 grid grid-cols-[1fr_auto] gap-y-1.5 text-[13.5px] text-[#6b6b73] tabular-nums">
                       <dt>{t('Subtotal')}</dt><dd className="text-end">{formatAED(subtotal)}</dd>

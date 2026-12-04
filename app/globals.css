@@ -703,3 +703,13 @@ html[lang="ar"] body *:not(:where(.latin, .latin *, :dir(ltr), :dir(ltr) *)) {
 html[dir="rtl"] .flip-rtl {
   transform: scaleX(-1);
 }
+
+/* A small "pop" for feedback: the bag count when it changes, "Free delivery
+   unlocked" in the side cart. Re-runs whenever the element is re-mounted (key). */
+@keyframes nl-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.nl-pop { animation: nl-pop 0.45s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .nl-pop { animation: none; } }
