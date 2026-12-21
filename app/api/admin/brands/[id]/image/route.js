@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { refreshListingPages } from '@/lib/productPages';
 import db from '@/lib/db';
 import { uploadImageToCloudinary } from '@/lib/cloudinary';
 
@@ -25,6 +26,7 @@ export async function POST(request, context) {
       return NextResponse.json({ message: 'Brand not found' }, { status: 404 });
     }
 
+    refreshListingPages();
     return NextResponse.json({ message: 'Brand photo updated', imageUrl: uploadResult.secure_url });
   } catch (error) {
     console.error(`Error updating image for brand ${id}:`, error);
@@ -39,6 +41,7 @@ export async function DELETE(request, context) {
     if (rowCount === 0) {
       return NextResponse.json({ message: 'Brand not found' }, { status: 404 });
     }
+    refreshListingPages();
     return NextResponse.json({ message: 'Reverted to the best-rated product photo' });
   } catch (error) {
     console.error(`Error clearing image for brand ${id}:`, error);

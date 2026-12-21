@@ -17,10 +17,11 @@ import db from '@/lib/db';
 import { getActiveCampaign } from '@/lib/campaigns';
 import { getReviewHighlights, MIN_REVIEW_HIGHLIGHTS } from '@/lib/reviewHighlights';
 
-// Rebuilt at most every 10 minutes (each rebuild wakes the database), and at once
-// when hero slides or campaigns are saved (refreshHomepage). A scheduled campaign
-// starts within 10 minutes without a deploy; the banner hides itself when it ends.
-export const revalidate = 600;
+// Rebuilt at most once an hour (each rebuild wakes the database, and bots visit the
+// homepage around the clock), and at once when hero slides or campaigns are saved
+// (refreshHomepage). A scheduled campaign starts within the hour without a deploy;
+// the banner hides itself when it ends.
+export const revalidate = 3600;
 
 async function getHeroSlides() {
     try {
