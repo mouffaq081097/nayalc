@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { refreshListingPages } from '@/lib/productPages';
 import db from '@/lib/db';
 import { uploadImageToCloudinary } from '@/lib/cloudinary';
 import { requireAdmin } from '@/lib/adminAuth';
@@ -178,6 +179,7 @@ export async function POST(request) {
 
     await client.query('COMMIT');
 
+    refreshListingPages();
     return NextResponse.json({ message: 'Category added successfully', categoryId: newCategoryId }, { status: 201 });
 
   } catch (error) {

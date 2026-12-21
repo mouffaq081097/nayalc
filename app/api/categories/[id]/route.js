@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { refreshListingPages } from '@/lib/productPages';
 import db from '@/lib/db';
 import { uploadImageToCloudinary } from '@/lib/cloudinary';
 import { requireAdmin } from '@/lib/adminAuth';
@@ -243,6 +244,7 @@ export async function PUT(request, { params }) {
 
     await client.query('COMMIT');
 
+    refreshListingPages();
     return NextResponse.json({ message: 'Category updated successfully' });
 
   } catch (error) {
@@ -267,6 +269,7 @@ export async function PATCH(request, { params }) {
       [is_active, id]
     );
     if (rowCount === 0) return NextResponse.json({ message: 'Category not found' }, { status: 404 });
+    refreshListingPages();
     return NextResponse.json({ message: 'Category status updated', is_active });
   } catch (error) {
     console.error(`Error toggling category ${id}:`, error);
@@ -306,6 +309,7 @@ export async function DELETE(request, { params }) {
     }
 
     await client.query('COMMIT');
+    refreshListingPages();
     return NextResponse.json({ message: 'Category deleted successfully' });
   } catch (error) {
     await client.query('ROLLBACK');

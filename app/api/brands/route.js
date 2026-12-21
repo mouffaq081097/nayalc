@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { refreshListingPages } from '@/lib/productPages';
 import db from '@/lib/db';
 import { uploadImageToCloudinary } from '@/lib/cloudinary';
 import { slugify } from '@/lib/slugify';
@@ -126,6 +127,7 @@ export async function POST(request) {
       await db.query('UPDATE brands SET image_alt = $1 WHERE id = $2', [parseAltText(formData.get('image_alt')), rows[0].id]);
     }
 
+    refreshListingPages();
     return NextResponse.json({ message: 'Brand added successfully', brand: rows[0] }, { status: 201 });
 
   } catch (error) {

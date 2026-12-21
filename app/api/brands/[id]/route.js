@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { refreshListingPages } from '@/lib/productPages';
 import db from '@/lib/db';
 import { uploadImageToCloudinary } from '@/lib/cloudinary';
 import { slugify } from '@/lib/slugify';
@@ -125,6 +126,7 @@ export async function PUT(request, context) {
     await client.query('UPDATE products SET vendor = $1 WHERE brand_id = $2', [name, id]);
     await client.query('COMMIT');
 
+    refreshListingPages();
     return NextResponse.json({ message: 'Brand updated successfully', brand: rows[0] });
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});
@@ -147,6 +149,7 @@ export async function PATCH(request, context) {
       [is_active, id]
     );
     if (rowCount === 0) return NextResponse.json({ message: 'Brand not found' }, { status: 404 });
+    refreshListingPages();
     return NextResponse.json({ message: 'Brand status updated', is_active });
   } catch (error) {
     console.error(`Error toggling brand ${id}:`, error);
@@ -194,6 +197,7 @@ export async function DELETE(request, context) {
       return NextResponse.json({ message: 'Brand not found' }, { status: 404 });
     }
 
+    refreshListingPages();
     return NextResponse.json({ message: 'Brand deleted successfully' });
   } catch (error) {
     console.error(`Error deleting brand with ID ${id}:`, error);

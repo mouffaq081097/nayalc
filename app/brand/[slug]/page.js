@@ -11,6 +11,14 @@ import { hasSeoColumns } from '@/lib/seoColumns';
 // not a stored DB column — that column exists but nothing ever populates it,
 // which is why "Shop All" links used to 404 into an empty page for any
 // brand whose name has a space or accent (e.g. "Naya Lumière Perfumes").
+// Kept ready for a day like product pages (no database query per visit: bots
+// crawling every brand kept Neon awake). Admin saves to a brand call
+// refreshListingPages(), so changes show on the next visit.
+export const revalidate = 86400;
+export async function generateStaticParams() {
+  return [];
+}
+
 const getActiveBrands = cache(async () => {
   try {
     // The photo's alt text (Admin → SEO → Image alt text)
@@ -19,7 +27,8 @@ const getActiveBrands = cache(async () => {
     return rows;
   } catch (error) {
     console.error('Error fetching brands:', error);
-    return [];
+    // Throw rather than cache an empty page for an hour (the last good copy keeps showing)
+    throw error;
   }
 });
 

@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { refreshListingPages } from '@/lib/productPages';
 import db from '@/lib/db';
 import { requireAdmin } from '@/lib/adminAuth';
 import { loadMerchantItems } from '@/lib/merchantFeed';
@@ -36,6 +37,7 @@ export async function PUT(request) {
       const { rowCount } = await db.query('UPDATE categories SET google_category_id = $1 WHERE id = $2', [parseGoogleCategoryId(googleCategoryId), Number(id)]);
       saved += rowCount;
     }
+    refreshListingPages();
     return NextResponse.json({ saved });
   } catch (error) {
     console.error('Merchant categories save failed:', error);
